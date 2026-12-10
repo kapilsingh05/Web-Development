@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise-6_&_7</title>
+    <style>
+        body{
+            background-color: rgba(236, 235, 235, 0.936);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+        .containers {
+            border: 2px solid black;
+            padding: 10px;
+            border: none;
+            display: flex;
+            border: none;
+        }
+        .containers1 {
+            border: 2px solid black;
+            padding: 20px;
+            display: flex;
+            border: none;
+        }
+        ul{
+            display: flex;
+            gap: 25px;
+        }
+        .containers1 ul li{
+            list-style: none;
+        }
+        .box1 {
+            border: 1px solid black;
+            background-color: black;
+            /* margin: 5px; */
+            padding: 10px;
+            color: gold;
+            /* border-radius: 500px; */
+            font-size: 25px;
+            font-style: italic;
+            font-family: Arial Black;
+        }
+        .box2 {
+            border: none;
+            padding: 10px;
+            color: rgb(6, 6, 6);
+            font-size: 25px;
+            /* font-style: italic; */
+            font-family: Arial Black;
+        }
+/* ------------------------------------------------------------------ */
+        .grid {
+            border: 2px solid black;
+            width: 800px;
+            height: 550px;
+            border: none;
+            margin: 100px;
+            margin-left: 25%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 100px 100px 100px;
+            gap: 50px;
+            /* justify-items: center; */
+            /* align-items: center;  */
+        }
+
+        .A {
+            border: 2px solid red;
+            border: none;
+            background-color: aliceblue;
+            justify-content: center;
+            font-family: Yu Gothic Light (Headings Asian);
+            text-align: center;
+            padding: 10px;
+            /* margin-top: 50px; */
+            /* height: 55px;
+            width: 55px; */
+        }
+        .A ul{
+            color: white;
+            list-style: none;
+            font-size: 11px;
+            padding: 0px;
+            margin-top: 30px;
+        }
+        .A ul li{
+            padding: 5px;
+        }
+        .contant {
+            list-style: none;
+            margin: 80px;
+            margin-left: 380px;
+        }
+        .contant1{
+            /* border: 1px solid black; */
+            background-color: gold;
+            margin-right: 25px;
+            padding: 10px; 
+            color: black;
+            /* border-radius: 500px; */
+            font-size: 25px;
+            font-style: italic;
+            font-family: Arial Black;
+        }
+        .contant2{
+            padding-top: 10px;
+            font-size: 20px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        .contant3{
+            padding-top: 20px;
+            font-size: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="containers">
+            <div class="box1">UE</div>
+            <div class="box2">UltraEdit</div>
+        </div>
+        <div class="containers1">
+            <ul>
+                <li class="box3">Products </li>
+                <li class="box4">For business</li>
+                <li class="box5">Resources</li>
+                <li class="box6">Support</li>
+                <li class="box7">Our company</li>
+            </ul>
+        </div>
+    </nav>
+    <div class="contant">
+        <div>
+            <a class="contant1">UE</a>
+            <a class="contant2">Download UltraEdit</a>
+            <a class="contant3">2023.1(released 08/16/2023)|Hotfix</a>
+        </div>
+    </div>
+    <div class="grid">
+        <div class="A">English
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+        <div class="A">German
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+        <div class="A">Italian
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+        <div class="A">Spanich
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+        <div class="A">Franch
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+        <div class="A ">Hindi
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+        <div class="A">Japanise
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+        <div class="A">Korean
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+        <div class="A">Chines
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+        <div class="A">Sanakrit
+            <ul>
+                <li style="background-color: rgba(3, 148, 206, 0.908);">Download 32-bit</li>
+                <li style="background-color: rgba(2, 194, 2, 0.828);">Download 64-bit</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Storage</title>
+</head>
+<body>
+  <script>
+    let product = {
+      name: 'T-shirt',
+      price: 899,
+      rating:{
+        stars: 4.5,
+        noOfReviews: 456,
+      },
+    };
+
+    // store the key value pair in local storage.
+    localStorage.setItem('Name', "Kapil Singh");
+    localStorage.setItem("Age", 20);
+
+    console.log(localStorage.getItem("Name"));
+    console.log(localStorage.getItem("Age"));
+    // store the product object in local storage.
+    localStorage.setItem('product', JSON.stringify(product));
+
+    console.log(localStorage.getItem('product'));
+    
+    localStorage.setItem('product', JSON.stringify(product));
+    console.log(JSON.parse(localStorage.getItem('product')));
+
+    // deleting items from localStorge
+    localStorage.removeItem('Name');
+    localStorage.clear();
+  </script> 
+</body>
+</html>

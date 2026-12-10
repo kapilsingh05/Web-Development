@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Stone-Paper-Scissors Game</title>
+  <link rel="stylesheet" href="SPS.css">
+</head>
+
+<body>
+  <h1>Stone-Paper-Scissor Game</h1>
+
+  <div class="container">
+    <button onclick="
+      funComputerChoice();  
+      let resultMsg = getResult('Stone', computerChoice);
+      funResult('Stone', computerChoice, resultMsg);
+      "><img src="stone.png" alt="Stone"></button>
+
+    <button onclick="
+      funComputerChoice();
+      resultMsg = getResult('Paper', computerChoice);
+      funResult('Paper', computerChoice, resultMsg);
+      "><img src="paper.png" alt="Paper"></button>
+
+    <button onclick="
+      funComputerChoice();
+      resultMsg = getResult('Scissor', computerChoice);
+      funResult('Scissor', computerChoice, resultMsg);
+      "><img src="scissor.png" alt="Scissor"></button>
+  </div>
+
+  <h3 id="user-move"></h3>
+  <h3 id="computer-move"></h3>
+  <h3 id="result"></h3>
+  <h3 id="score"></h3>
+
+  <!-- Reset Button -->
+  <button onclick="localStorage.clear()
+    resetScore();
+    ">Reset</button>
+
+  <script src="SPS.js"></script>
+</body>
+
+</html>

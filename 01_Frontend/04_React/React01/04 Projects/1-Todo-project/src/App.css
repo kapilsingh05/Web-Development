@@ -1,0 +1,23 @@
+h1{
+  font-weight: 700;
+  font-size: 50px;
+  margin: 10px;
+  margin-bottom: 35px;
+}
+
+input{
+  width: 100%;
+}
+
+.container{
+  /* background-color: black; */
+  text-align: left;
+}
+
+.row{
+  margin: 20px 5px;
+}
+
+.btn{
+  min-width: 80px;
+}

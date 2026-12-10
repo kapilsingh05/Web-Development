@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div>
+        Hello Worod!
+    </div>
+    <script>
+        let rand = Math.random()
+        let first, second, third;
+        // lets gernate the first word..
+        if (rand < 0.33) { frist = "Crazy"; } else if (rand < 0.66 && rand >= 0.33) {
+            first = "Amazing";
+        }
+        else {
+            first = "Fire";
+        }
+
+        // lets gernate the seocnd word..
+        if (rand < 0.33) { second = "Engine"; } else if (rand < 0.66 && rand >= 0.33) {
+            second = "Food";
+        }
+        else {
+            second = "Garments";
+        }
+
+        // lets gernate the third word..
+        if (rand < 0.33) { third = "Bros"; } else if (rand < 0.66 && rand >= 0.33) {
+            third = "Limited";
+        }
+        else {
+            third = "Hub";
+        }
+        console.log(`${first} ${second} ${third}`)
+    </script>
+
+    <script src="new.js"></script>
+</body>
+
+</html>

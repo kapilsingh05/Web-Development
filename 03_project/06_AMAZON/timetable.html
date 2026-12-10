@@ -1,0 +1,509 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>College Timetable — Responsive & Editable (Full)</title>
+<style>
+  :root{--accent:#2563eb;--muted:#6b7280;--card:#fff}
+  *{box-sizing:border-box}
+  body{font-family:Inter, system-ui, Arial, sans-serif;background:#f3f4f6;margin:0;padding:20px}
+  header{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+  h1{font-size:20px;margin:0}
+  .controls{display:flex;gap:8px;flex-wrap:wrap}
+  button,select,input{padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:var(--card);cursor:pointer}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:16px}
+  .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+  table{width:100%;border-collapse:collapse}
+  th,td{border:1px solid #e5e7eb;padding:8px;text-align:center;font-size:14px}
+  th{background:#111827;color:white;position:sticky;top:0}
+  td.free{background:#fef3c7}
+  td.absent{background:#fee2e2;color:#7f1d1d}
+  td.attended{outline:3px solid rgba(16,185,129,0.15)}
+  td .meta{display:block;font-size:11px;color:var(--muted)}
+  .small{font-size:12px;padding:6px}
+  form.row{display:flex;gap:8px;align-items:center}
+  label{font-size:13px;color:var(--muted)}
+  .teacher-list{max-height:220px;overflow:auto;margin-top:8px}
+  .teacher-item{display:flex;justify-content:space-between;padding:6px;border-radius:6px}
+  .toast{position:fixed;right:20px;bottom:20px;background:#111827;color:white;padding:10px 14px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.18);display:none}
+  @media(max-width:980px){.grid{grid-template-columns:1fr} .controls{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 College Timetable — Responsive & Editable (Full)</h1>
+  <div class="controls">
+    <select id="classSelect"></select>
+    <button id="newClassBtn">➕ New Class</button>
+    <button id="addTeacherBtn">🧑‍🏫 Add Teacher</button>
+    <select id="absentTeacherSelect"><option value="">Mark Teacher Absent (all days)</option></select>
+    <select id="absentDaySelect"><option value="all">All days</option><option value="Monday">Monday</option><option value="Tuesday">Tuesday</option><option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option><option value="Friday">Friday</option><option value="Saturday">Saturday</option></select>
+    <button id="markAbsentBtn">Remove Lectures</button>
+    <button id="undoBtn">↶ Undo</button>
+    <button id="saveBtn">💾 Save</button>
+    <button id="loginBtn">🔐 Login</button>
+  </div>
+</header>
+
+<div class="grid">
+  <main class="card" id="mainCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div>
+        <strong id="classTitle">Class: -</strong>
+        <div style="font-size:12px;color:var(--muted)">Click a cell to edit subject / assign teacher / mark attendance</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="exportCSVBtn" class="small">📥 Export CSV</button>
+        <button id="exportDayCSVBtn" class="small">📥 Export Day</button>
+        <button id="exportPDFBtn" class="small">🖨️ Export PDF</button>
+      </div>
+    </div>
+
+    <div style="overflow:auto;max-height:64vh">
+      <table id="timetable"><thead></thead><tbody></tbody></table>
+    </div>
+  </main>
+
+  <aside class="card">
+    <div>
+      <strong>Teachers</strong>
+      <div class="teacher-list" id="teacherList"></div>
+    </div>
+
+    <hr style="margin:12px 0">
+    <div>
+      <strong>Actions</strong>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+        <button id="toggleEditBtn">Toggle Edit Mode</button>
+        <button id="clearFreeBtn">Clear FREE cells</button>
+        <button id="resetBtn">Reset Timetable</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+//Modals
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center">
+  <div style="background:white;padding:16px;border-radius:12px;min-width:300px;max-width:90%">
+    <div id="modalContent"></div>
+    <div style="margin-top:12px;text-align:right"><button id="modalClose">Close</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======== Data Model & Defaults ======== */
+const defaultTimetable = {
+  periods: ["P1","P2","P3","Break","P4","P5"],
+  days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  // sample subjects with teacher name after pipe
+  slots: {
+    Monday: ["Maths | Mr. A","Physics | Ms. B","Computer | Mr. C","Break","English | Ms. D","Sports | Mr. E"],
+    Tuesday: ["Chemistry | Mr. F","Maths | Mr. A","Computer | Mr. C","Break","EVS | Ms. G","Library | Ms. H"],
+    Wednesday: ["Physics | Ms. B","Chemistry | Mr. F","Maths | Mr. A","Break","Computer Lab | Mr. C","Sports | Mr. E"],
+    Thursday: ["English | Ms. D","Computer | Mr. C","Maths | Mr. A","Break","Physics Lab | Ms. B","EVS | Ms. G"],
+    Friday: ["Maths | Mr. A","Chemistry | Mr. F","English | Ms. D","Break","Computer | Mr. C","Sports | Mr. E"],
+    Saturday: ["Yoga | Ms. I","Workshop | Mr. J","Seminar | Ms. K","Break","Project | Mr. L","Games | Mr. M"]
+  }
+};
+
+let state = { classes: {}, currentClass: 'Default' };
+let undoStack = [];
+let editMode = false;
+let isAdmin = false;
+const STORAGE_KEY = 'college_timetable_v1';
+
+/* ======== Utilities ======== */
+function toast(msg){const t=document.getElementById('toast');t.innerText=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2000)}
+function saveStateToStack(){try{const snapshot = JSON.stringify(state);undoStack.push(snapshot); if(undoStack.length>30) undoStack.shift();}catch(e){}
+}
+function pushAndSave(){saveStateToStack(); saveToStorage(); render();}
+
+/* ======== Persistence ======== */
+function loadFromStorage(){const raw = localStorage.getItem(STORAGE_KEY); if(raw) state = JSON.parse(raw); else {
+  state = { classes: { Default: defaultTimetable }, currentClass: 'Default', teachers: [] };
+  // initialize teacher list from default timetable
+  gatherTeachersFromTimetable(); saveToStorage();
+}}
+function saveToStorage(){localStorage.setItem(STORAGE_KEY, JSON.stringify(state));}
+
+/* ======== Teacher Helpers ======== */
+function gatherTeachersFromTimetable(){const set = new Set(state.teachers||[]);
+  Object.values(defaultTimetable.slots).flat().forEach(s=>{ if(!s) return; const parts = s.split('|').map(x=>x.trim()); if(parts[1]) set.add(parts[1]); });
+  state.teachers = Array.from(set);
+}
+
+/* ======== Render ======== */
+function render(){document.getElementById('classSelect').innerHTML='';
+  // classes
+  Object.keys(state.classes).forEach(c=>{
+    const opt = document.createElement('option'); opt.value=c; opt.innerText=c; if(c===state.currentClass) opt.selected=true; document.getElementById('classSelect').appendChild(opt);
+  });
+  document.getElementById('classTitle').innerText = 'Class: ' + state.currentClass;
+  // teachers
+  const tsel = document.getElementById('absentTeacherSelect'); tsel.innerHTML = '<option value="">Mark Teacher Absent (all days)</option>';
+  const tlist = document.getElementById('teacherList'); tlist.innerHTML='';
+  (state.teachers||[]).forEach(t=>{ const o=document.createElement('option'); o.value=t; o.innerText=t; tsel.appendChild(o);
+    const row=document.createElement('div');row.className='teacher-item'; row.innerHTML = `<div>${t}</div><div><button class="small" data-teacher="${t}">Del</button></div>`; tlist.appendChild(row);
+  });
+  // timetable
+  const tt = state.classes[state.currentClass];
+  const thead = document.querySelector('#timetable thead'); const tbody = document.querySelector('#timetable tbody'); thead.innerHTML=''; tbody.innerHTML='';
+  // header
+  const hrow = document.createElement('tr'); hrow.innerHTML = '<th>Day</th>' + tt.periods.map(p=>`<th>${p}</th>`).join(''); thead.appendChild(hrow);
+  tt.days.forEach(day=>{
+    const tr = document.createElement('tr'); tr.dataset.day = day; const cells = tt.slots[day];
+    let html = `<td><strong>${day}</strong></td>`;
+    cells.forEach((cell,i)=>{
+      const [subject, teacher] = (cell||'').split('|').map(x=>x?x.trim():'');
+      const cls = (!cell || cell.toLowerCase().includes('free')) ? 'free' : '';
+      html += `<td class="${cls}" data-day="${day}" data-period="${i}"><div class="title">${subject||''}</div><span class="meta">${teacher||''}</span></td>`;
+    });
+    tr.innerHTML = html; tbody.appendChild(tr);
+  });
+  attachCellHandlers();
+}
+
+/* ======== Cell Interaction ======== */
+function attachCellHandlers(){document.querySelectorAll('#timetable td').forEach(td=>{
+  td.onclick = async (e)=>{
+    if(!isAdmin && !editMode){ toast('Toggle Edit Mode or Login as Admin to modify'); return; }
+    const day = td.dataset.day; const period = Number(td.dataset.period);
+    showEditModal(day, period);
+  };
+  td.oncontextmenu = (ev)=>{ ev.preventDefault(); // right click -> toggle attendance
+    if(!isAdmin && !editMode){ toast('Toggle Edit Mode or Login as Admin to modify'); return; }
+    toggleAttendance(td); return false; };
+});
+
+// delete teacher button
+document.getElementById('teacherList').addEventListener('click', (e)=>{ if(e.target.tagName==='BUTTON'){ const t=e.target.dataset.teacher; const idx = state.teachers.indexOf(t); if(idx>-1){ state.teachers.splice(idx,1); pushAndSave(); toast('Teacher removed'); } } });
+}
+
+function toggleAttendance(td){ td.classList.toggle('attended'); toast('Attendance toggled'); }
+
+/* ======== Modal & Editing ======== */
+function showModal(html){const modal=document.getElementById('modal'); document.getElementById('modalContent').innerHTML=html; modal.style.display='flex';}
+function closeModal(){document.getElementById('modal').style.display='none';}
+document.getElementById('modalClose').onclick = closeModal;
+
+function showEditModal(day, period){ const tt = state.classes[state.currentClass]; const raw = tt.slots[day][period]||''; const parts = raw.split('|').map(x=>x.trim()); const subject = parts[0]||''; const teacher = parts[1]||'';
+  const teachersOptions = (state.teachers||[]).map(t=>`<option ${t===teacher?'selected':''}>${t}</option>`).join('');
+  showModal(`<div><h3>Edit — ${day} ${tt.periods[period]}</h3>
+    <div style="margin-top:8px">
+      <label>Subject</label>
+      <input id="editSubject" value="${escapeHtml(subject)}" style="width:100%" />
+    </div>
+    <div style="margin-top:8px">
+      <label>Teacher</label>
+      <select id="editTeacher" style="width:100%">
+        <option value="">-- None --</option>${teachersOptions}
+      </select>
+      <div style="margin-top:6px"><input id="newTeacherField" placeholder="Add new teacher" style="width:70%" /><button id="addTeacherNow">Add</button></div>
+    </div>
+    <div style="margin-top:10px;text-align:right">
+      <button id="saveEdit">Save</button>
+      <button id="deleteSlot">Clear</button>
+    </div>
+  </div>`);
+  // set select to current teacher if exists
+  setTimeout(()=>{
+    const sel = document.getElementById('editTeacher'); if(sel){ for(const o of sel.options){ if(o.text===teacher) o.selected=true; } }
+    document.getElementById('addTeacherNow').onclick = ()=>{ const v=document.getElementById('newTeacherField').value.trim(); if(v){ if(!state.teachers.includes(v)) state.teachers.push(v); document.getElementById('newTeacherField').value=''; render(); const sel=document.getElementById('editTeacher'); const opt=document.createElement('option'); opt.text=v; opt.selected=true; sel.appendChild(opt); }
+    };
+    document.getElementById('saveEdit').onclick = ()=>{
+      const s = document.getElementById('editSubject').value.trim(); const t = document.getElementById('editTeacher').value.trim(); const val = s ? (t? `${s} | ${t}` : s ) : '';
+      saveStateToStack(); state.classes[state.currentClass].slots[day][period]=val; pushAndSave(); closeModal(); toast('Saved'); };
+    document.getElementById('deleteSlot').onclick = ()=>{ if(!confirm('Clear this slot?')) return; saveStateToStack(); state.classes[state.currentClass].slots[day][period]='-- FREE --'; pushAndSave(); closeModal(); };
+  },100);
+}
+function escapeHtml(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
+
+/* ======== Actions ======== */
+// New class
+document.getElementById('newClassBtn').onclick = ()=>{
+  const name = prompt('New class name (eg. BCA-1)'); if(!name) return; if(state.classes[name]){ alert('Class exists'); return; }
+  saveStateToStack(); state.classes[name] = JSON.parse(JSON.stringify(defaultTimetable)); state.currentClass = name; pushAndSave(); toast('Class created'); };
+
+// Class select
+document.getElementById('classSelect').onchange = (e)=>{ state.currentClass = e.target.value; render(); };
+
+// Add teacher modal
+document.getElementById('addTeacherBtn').onclick = ()=>{
+  showModal(`<div><h3>Add Teacher</h3>
+    <input id="teacherName" placeholder="Full name" style="width:100%" />
+    <div style="margin-top:10px;text-align:right"><button id="addTeacherConfirm">Add</button></div></div>`);
+  setTimeout(()=>{ document.getElementById('addTeacherConfirm').onclick = ()=>{ const v=document.getElementById('teacherName').value.trim(); if(!v) return alert('Enter name'); if(!state.teachers) state.teachers=[]; if(!state.teachers.includes(v)) state.teachers.push(v); pushAndSave(); closeModal(); toast('Teacher added'); } },50);
+};
+
+// Mark absent
+document.getElementById('markAbsentBtn').onclick = ()=>{
+  const teacher = document.getElementById('absentTeacherSelect').value; if(!teacher) return alert('Select teacher'); const day = document.getElementById('absentDaySelect').value;
+  saveStateToStack(); const tt = state.classes[state.currentClass]; tt.days.forEach(d=>{
+    if(day!=='all' && d!==day) return;
+    tt.slots[d] = tt.slots[d].map(s=>{ if(!s) return s; if(s.includes('|')){ const parts=s.split('|').map(x=>x.trim()); if(parts[1]===teacher) return '-- ABSENT --'; } if(s.includes(teacher)) return '-- ABSENT --'; return s; });
+  }); pushAndSave(); toast('Marked absent'); };
+
+// Undo
+document.getElementById('undoBtn').onclick = ()=>{ if(undoStack.length===0) return toast('Nothing to undo'); const raw = undoStack.pop(); state = JSON.parse(raw); saveToStorage(); render(); toast('Undo done'); };
+
+// Toggle Edit
+document.getElementById('toggleEditBtn').onclick = ()=>{ editMode = !editMode; document.getElementById('toggleEditBtn').innerText = editMode? 'Edit Mode: ON' : 'Toggle Edit Mode'; toast('Edit mode: ' + (editMode? 'ON':'OFF')); };
+
+// Clear free cells
+document.getElementById('clearFreeBtn').onclick = ()=>{ if(!confirm('Clear all FREE/ABSENT markers?')) return; saveStateToStack(); const tt=state.classes[state.currentClass]; tt.days.forEach(d=>{ tt.slots[d]=tt.slots[d].map(s=> (s && (s.startsWith('--')))? '' : s); }); pushAndSave(); toast('Cleared'); };
+
+// Reset
+document.getElementById('resetBtn').onclick = ()=>{ if(!confirm('Reset timetable to default for this class?')) return; saveStateToStack(); state.classes[state.currentClass]=JSON.parse(JSON.stringify(defaultTimetable)); pushAndSave(); toast('Reset'); };
+
+// Save
+document.getElementById('saveBtn').onclick = ()=>{ saveToStorage(); toast('Saved locally'); };
+
+// Login (simple demo)
+document.getElementById('loginBtn').onclick = ()=>{
+  const pw = prompt('Enter admin password'); if(!pw) return; // demo password
+  if(pw==='admin123'){ isAdmin=true; document.getElementById('loginBtn').innerText='🔓 Admin'; toast('Logged in as admin'); } else alert('Wrong password (demo uses admin123)'); };
+
+/* ======== Export ======== */
+function tableToCSV(rows){ return rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'); }
+
+document.getElementById('exportCSVBtn').onclick = ()=>{
+  const tt = state.classes[state.currentClass]; const rows=[]; rows.push(['Day', ...tt.periods]); tt.days.forEach(d=> rows.push([d, ...tt.slots[d]])); const csv = tableToCSV(rows); const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download = `${state.currentClass}_timetable.csv`; a.click(); };
+
+// Export selected day
+document.getElementById('exportDayCSVBtn').onclick = ()=>{
+  const day = prompt('Enter day name (Monday..Saturday) or leave to export today'); if(!day) return; const tt = state.classes[state.currentClass]; if(!tt.days.includes(day)) return alert('Invalid day'); const rows=[['Period','Subject']]; tt.slots[day].forEach((s,i)=> rows.push([tt.periods[i],s])); const csv = tableToCSV(rows); const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download = `${state.currentClass}_${day}_timetable.csv`; a.click(); };
+
+// Export PDF (print-friendly)
+document.getElementById('exportPDFBtn').onclick = ()=>{
+  const tt = state.classes[state.currentClass]; let html = `<html><head><title>${state.currentClass} Timetable</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px;text-align:center}</style></head><body>`;
+  html += `<h2>${state.currentClass} — Timetable</h2><table><tr><th>Day</th>` + tt.periods.map(p=>`<th>${p}</th>`).join('') + '</tr>';
+  tt.days.forEach(d=>{ html += '<tr><td>' + d + '</td>' + tt.slots[d].map(s=>`<td>${s||''}</td>`).join('') + '</tr>'; });
+  html += '</table></body></html>';
+  const w = window.open('','_blank','width=900,height=700'); w.document.write(html); w.document.close(); w.focus(); setTimeout(()=> w.print(),500);
+};
+
+/* ======== Init ======== */
+loadFromStorage(); if(!state.teachers) state.teachers=[]; // safety
+render();
+
+/* ======== Helpful: expose save/undo for debugging */
+window._STATE = state; window._undo = undoStack;
+</script>
+</body>
+</html> -->
+
+
+
+<!-- Upgraded: 3 Timetables (Separate Data) + Full Controls -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>College Timetable — 3 Sections (Full Controls)</title>
+<style>
+:root{--accent:#2563eb;--muted:#6b7280;--card:#fff}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial;background:#f3f4f6;margin:0;padding:20px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:18px;margin:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:var(--card);cursor:pointer}
+.container{display:grid;grid-template-columns:1fr;gap:16px}
+.top-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.table-wrap{background:#fff;padding:12px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+h2{margin:0 0 8px;font-size:16px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #e5e7eb;padding:8px;text-align:center;font-size:13px}
+th{background:#111827;color:#fff}
+.meta{display:block;font-size:11px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.footer{margin-top:12px;font-size:13px;color:var(--muted)}
+@media(min-width:1000px){.tables-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(max-width:999px){.tables-grid{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 College Timetable — 3 Sections (Full Controls)</h1>
+  <div class="controls">
+    <select id="editClassSelect" title="Select class to edit"></select>
+    <button id="newClassBtn">➕ New Class</button>
+    <button id="addTeacherBtn">🧑‍🏫 Add Teacher</button>
+    <select id="absentTeacherSelect"><option value="">Mark Teacher Absent</option></select>
+    <select id="absentDaySelect"><option value="all">All days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select>
+    <select id="absentSectionSelect"><option value="all">Apply to</option><option value="A">Section A</option><option value="B">Section B</option><option value="C">Section C</option></select>
+    <button id="markAbsentBtn">Remove Lectures</button>
+    <button id="undoBtn">↶ Undo</button>
+    <button id="saveBtn">💾 Save</button>
+    <button id="loginBtn">🔐 Login</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="top-controls">
+    <div class="actions">
+      <button id="exportAllCSV">📥 Export All CSV</button>
+      <button id="exportAllPDF">🖨️ Export All PDF</button>
+      <button id="toggleEditBtn">Toggle Edit Mode</button>
+    </div>
+  </div>
+
+  <div class="tables-grid" id="tablesGrid">
+    <!-- three table cards will be injected here -->
+  </div>
+
+  <div class="footer">Tip: Select which class to edit using the dropdown. Changes saved locally in your browser.</div>
+</div>
+
+<!-- Modal -->
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center">
+  <div style="background:white;padding:16px;border-radius:12px;min-width:300px;max-width:90%">
+    <div id="modalContent"></div>
+    <div style="margin-top:12px;text-align:right"><button id="modalClose">Close</button></div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;right:20px;bottom:20px;background:#111827;color:#fff;padding:10px 14px;border-radius:8px;display:none"></div>
+
+<script>
+// ======= Model =======
+const defaultTimetable = {
+  periods: ["P1","P2","P3","Break","P4","P5"],
+  days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  slots: {
+    Monday: ["Maths | Mr. A","Physics | Ms. B","Computer | Mr. C","Break","English | Ms. D","Sports | Mr. E"],
+    Tuesday: ["Chemistry | Mr. F","Maths | Mr. A","Computer | Mr. C","Break","EVS | Ms. G","Library | Ms. H"],
+    Wednesday: ["Physics | Ms. B","Chemistry | Mr. F","Maths | Mr. A","Break","Computer Lab | Mr. C","Sports | Mr. E"],
+    Thursday: ["English | Ms. D","Computer | Mr. C","Maths | Mr. A","Break","Physics Lab | Ms. B","EVS | Ms. G"],
+    Friday: ["Maths | Mr. A","Chemistry | Mr. F","English | Ms. D","Break","Computer | Mr. C","Sports | Mr. E"],
+    Saturday: ["Yoga | Ms. I","Workshop | Mr. J","Seminar | Ms. K","Break","Project | Mr. L","Games | Mr. M"]
+  }
+};
+
+const STORAGE_KEY = 'college_timetable_v1';
+let state = { classes: {}, teachers: [], undo: [] };
+let editMode = false;
+let isAdmin = false;
+
+// default three separate classes
+const SECTION_IDS = ['A','B','C'];
+const DEFAULT_CLASS_KEYS = {
+  A: 'BTECH_CSE_A',
+  B: 'BTECH_IOT_B',
+  C: 'BTECH_AI_C'
+};
+
+// ======= Utilities =======
+function toast(msg){const t=document.getElementById('toast');t.innerText=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2000);} 
+function deepClone(x){return JSON.parse(JSON.stringify(x));}
+function saveSnapshot(){try{state.undo.push(deepClone(state.classes)); if(state.undo.length>30) state.undo.shift();}catch(e){}}
+function saveToStorage(){localStorage.setItem(STORAGE_KEY, JSON.stringify(state));}
+function loadFromStorage(){const raw = localStorage.getItem(STORAGE_KEY); if(raw){ state = JSON.parse(raw); } else {
+  state = { classes: {}, teachers: [], undo: [] };
+  // initialize 3 classes
+  state.classes[DEFAULT_CLASS_KEYS.A] = deepClone(defaultTimetable);
+  state.classes[DEFAULT_CLASS_KEYS.B] = deepClone(defaultTimetable);
+  state.classes[DEFAULT_CLASS_KEYS.C] = deepClone(defaultTimetable);
+  // gather teachers
+  gatherTeachers(); saveToStorage();
+}}
+function gatherTeachers(){const set = new Set(state.teachers||[]);
+  Object.values(state.classes).forEach(tt=>{ Object.values(tt.slots).flat().forEach(s=>{ if(!s) return; const parts = s.split('|').map(x=>x.trim()); if(parts[1]) set.add(parts[1]); }); });
+  state.teachers = Array.from(set);
+}
+
+// ======= Render =======
+function renderAll(){renderEditDropdown(); gatherTeachers(); renderAbsentTeacherSelect(); renderTables();}
+
+function renderEditDropdown(){const sel = document.getElementById('editClassSelect'); sel.innerHTML = '';
+  Object.keys(DEFAULT_CLASS_KEYS).forEach(k=>{ const key = DEFAULT_CLASS_KEYS[k]; const opt = document.createElement('option'); opt.value = key; opt.text = key.replace(/_/g,' '); sel.appendChild(opt); });
+}
+
+function renderAbsentTeacherSelect(){const sel = document.getElementById('absentTeacherSelect'); sel.innerHTML = '<option value="">Mark Teacher Absent</option>'; state.teachers.forEach(t=>{ const o=document.createElement('option'); o.value=t; o.text=t; sel.appendChild(o); }); }
+
+function renderTables(){const grid = document.getElementById('tablesGrid'); grid.innerHTML='';
+  SECTION_IDS.forEach((sec,i)=>{
+    const key = DEFAULT_CLASS_KEYS[sec]; const tt = state.classes[key];
+    const card = document.createElement('div'); card.className = 'table-wrap';
+    card.innerHTML = `<h2>${key.replace(/_/g,' ')} <small style="color:var(--muted);margin-left:6px">(Click a cell to edit)</small></h2>`;
+    let html = '<table><thead><tr><th>Day</th>' + tt.periods.map(p=>`<th>${p}</th>`).join('') + '</tr></thead><tbody>';
+    tt.days.forEach(day=>{ html += `<tr><td><strong>${day}</strong></td>` + tt.slots[day].map((s,pi)=>`<td data-sec="${sec}" data-key="${key}" data-day="${day}" data-period="${pi}"><div class="title">${(s||'').split('|')[0]||''}</div><span class="meta">${((s||'').split('|')[1]||'').trim()}</span></td>`).join('') + '</tr>'; });
+    html += '</tbody></table>';
+    card.innerHTML += html;
+    grid.appendChild(card);
+  });
+  attachCellHandlers();
+}
+
+// ======= Cell interaction =======
+function attachCellHandlers(){document.querySelectorAll('[data-day]').forEach(td=>{
+  td.onclick = ()=>{ if(!isAdmin && !editMode){ toast('Enable Edit Mode or Login as Admin'); return; } const day = td.dataset.day; const period = Number(td.dataset.period); const key = td.dataset.key; showEditModal(key, day, period); };
+}); }
+
+function showEditModal(classKey, day, period){ const tt = state.classes[classKey]; const raw = tt.slots[day][period]||''; const parts = raw.split('|').map(x=>x.trim()); const subject = parts[0]||''; const teacher = parts[1]||'';
+  const teacherOptions = state.teachers.map(t=>`<option ${t===teacher?'selected':''}>${t}</option>`).join('');
+  const html = `<div><h3>Edit — ${classKey} ${day} (${tt.periods[period]})</h3>
+    <div style="margin-top:8px"><label>Subject</label><input id="eSub" value="${escapeHtml(subject)}" style="width:100%" /></div>
+    <div style="margin-top:8px"><label>Teacher</label><select id="eTeach" style="width:100%"><option value="">-- None --</option>${teacherOptions}</select>
+      <div style="margin-top:6px"><input id="newTeach" placeholder="New teacher" style="width:70%" /><button id="addTeachNow">Add</button></div></div>
+    <div style="margin-top:10px;text-align:right"><button id="saveCell">Save</button><button id="clearCell">Clear</button></div></div>`;
+  showModalContent(html);
+  setTimeout(()=>{
+    document.getElementById('addTeachNow').onclick = ()=>{ const v=document.getElementById('newTeach').value.trim(); if(!v) return; if(!state.teachers.includes(v)) state.teachers.push(v); saveToStorage(); renderAll(); document.getElementById('eTeach').appendChild(new Option(v,v)); document.getElementById('eTeach').value=v; document.getElementById('newTeach').value=''; };
+    document.getElementById('saveCell').onclick = ()=>{ const s=document.getElementById('eSub').value.trim(); const t=document.getElementById('eTeach').value.trim(); saveSnapshot(); state.classes[classKey].slots[day][period] = s ? (t? `${s} | ${t}` : s) : ''; saveToStorage(); closeModal(); renderAll(); toast('Saved'); };
+    document.getElementById('clearCell').onclick = ()=>{ if(!confirm('Clear this slot?')) return; saveSnapshot(); state.classes[classKey].slots[day][period] = '-- FREE --'; saveToStorage(); closeModal(); renderAll(); toast('Cleared'); };
+  },80);
+}
+
+function escapeHtml(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
+
+// ======= Modal helpers =======
+function showModalContent(html){ const m=document.getElementById('modal'); document.getElementById('modalContent').innerHTML = html; m.style.display='flex'; }
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+document.getElementById('modalClose').onclick = closeModal;
+
+// ======= Actions (buttons) =======
+document.getElementById('newClassBtn').onclick = ()=>{
+  const name = prompt('New class key (unique, e.g. BTECH_NEW)'); if(!name) return; if(state.classes[name]) return alert('Already exists'); saveSnapshot(); state.classes[name] = deepClone(defaultTimetable); saveToStorage(); renderAll(); toast('Class created: '+name);
+  // add to edit dropdown
+  const sel = document.getElementById('editClassSelect'); sel.appendChild(new Option(name,name)); };
+
+document.getElementById('addTeacherBtn').onclick = ()=>{ showModalContent(`<div><h3>Add Teacher</h3><input id="tname" placeholder="Full name" style="width:100%"/><div style="text-align:right;margin-top:8px"><button id="tadd">Add</button></div></div>`); setTimeout(()=>{ document.getElementById('tadd').onclick = ()=>{ const v=document.getElementById('tname').value.trim(); if(!v) return; if(!state.teachers.includes(v)) state.teachers.push(v); saveToStorage(); renderAll(); closeModal(); toast('Teacher added'); }; },50); };
+
+document.getElementById('markAbsentBtn').onclick = ()=>{
+  const teacher = document.getElementById('absentTeacherSelect').value; if(!teacher) return alert('Select teacher'); const day = document.getElementById('absentDaySelect').value; const target = document.getElementById('absentSectionSelect').value;
+  saveSnapshot(); const applies = target==='all' ? ['A','B','C'] : [target]; applies.forEach(sec=>{ const key = DEFAULT_CLASS_KEYS[sec]; const tt = state.classes[key]; tt.days.forEach(d=>{ if(day!=='all' && d!==day) return; tt.slots[d] = tt.slots[d].map(s=>{ if(!s) return s; if(s.includes('|')){ const parts=s.split('|').map(x=>x.trim()); if(parts[1]===teacher) return '-- ABSENT --'; } if(s.includes(teacher)) return '-- ABSENT --'; return s; }); }); });
+  saveToStorage(); renderAll(); toast('Marked absent'); };
+
+document.getElementById('undoBtn').onclick = ()=>{ if(!state.undo.length) return toast('Nothing to undo'); const last = state.undo.pop(); state.classes = last; saveToStorage(); renderAll(); toast('Undo'); };
+
+document.getElementById('saveBtn').onclick = ()=>{ saveToStorage(); toast('Saved locally'); };
+
+document.getElementById('loginBtn').onclick = ()=>{ const pw = prompt('Admin password'); if(pw==='admin123'){ isAdmin=true; toast('Admin mode'); } else alert('Wrong password'); };
+
+document.getElementById('toggleEditBtn').onclick = ()=>{ editMode = !editMode; document.getElementById('toggleEditBtn').innerText = editMode ? 'Edit Mode: ON' : 'Toggle Edit Mode'; toast('Edit mode '+(editMode?'ON':'OFF')); };
+
+document.getElementById('exportAllCSV').onclick = ()=>{
+  const parts = [];
+  Object.values(DEFAULT_CLASS_KEYS).forEach(key=>{ const tt = state.classes[key]; parts.push(`${key}`); parts.push(tt.periods.join(',')); tt.days.forEach(d=> parts.push([d, ...tt.slots[d]].join(','))); parts.push(''); });
+  const blob = new Blob([parts.join('')],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='all_timetables.csv'; a.click(); };
+
+document.getElementById('exportAllPDF').onclick = ()=>{
+  let html = `<html><head><title>All Timetables</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse;margin-bottom:20px}th,td{border:1px solid #333;padding:6px;text-align:center}th{background:#111;color:#fff}</style></head><body>`;
+  Object.values(DEFAULT_CLASS_KEYS).forEach(key=>{ const tt = state.classes[key]; html += `<h2>${key.replace(/_/g,' ')}</h2><table><tr><th>Day</th>` + tt.periods.map(p=>`<th>${p}</th>`).join('') + '</tr>'; tt.days.forEach(d=>{ html += '<tr><td>'+d+'</td>' + tt.slots[d].map(s=>`<td>${s||''}</td>`).join('') + '</tr>'; }); html += '</table>'; });
+  html += '</body></html>';
+  const w = window.open('','_blank','width=900,height=700'); w.document.write(html); w.document.close(); setTimeout(()=> w.print(),400);
+};
+
+// initial load
+loadFromStorage(); if(!state.teachers) state.teachers=[]; renderAll();
+
+// expose for debugging
+window._STATE = state;
+</script>
+</body>
+</html>

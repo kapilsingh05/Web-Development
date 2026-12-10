@@ -1,0 +1,24 @@
+.container {
+    display: flex;
+}
+
+.addTask {
+    background-color: gray;
+    border: 1px solid black;
+    border-radius: 5px;
+    width: 50%;
+    margin-right: 10px;
+}
+
+.tasks{
+    background-color: gray;
+    border: 1px solid black;
+    border-radius: 5px;
+    width: 50%;
+}
+.tasks li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 7rem;
+}

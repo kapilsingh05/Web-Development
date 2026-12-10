@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Index Page — Full Page Table</title>
+
+<style>
+  :root{
+    --page-padding: 10px;
+    --border-width: 2px;         /* lighter border */
+    --table-border: 1px;
+    --sr-width: 60px;
+    --date-width: 80px;
+    --sign-width: 80px;
+    --font-family: "Times New Roman", Times, serif;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+  }
+
+  .page {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100vh;
+    padding: var(--page-padding);
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .sheet {
+    box-sizing: border-box;
+    width: calc(100% - (var(--page-padding) * 2));
+    max-width: 820px;
+    min-height: calc(100vh - (var(--page-padding) * 2));
+    border: var(--border-width) solid #666;  /* LIGHT GREY BORDER */
+    padding: 18px;
+    background: white;
+  }
+
+  .heading {
+    text-align: center;
+    font-size: 24px;
+    font-family: var(--font-family);
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  table {
+    width:100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: var(--font-family);
+    font-size: 13px;
+  }
+
+  thead th {
+    background: #eee;
+    text-align: left;
+    padding: 10px;
+    border: var(--table-border) solid #000;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  tbody td {
+    padding: 12px;
+    vertical-align: top;
+    border: var(--table-border) solid #000;
+    line-height: 1.25;
+  }
+
+  col.sr { width: var(--sr-width); }
+  col.date { width: var(--date-width); }
+  col.sign { width: var(--sign-width); }
+
+  td.srno {
+    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+
+</style>
+</head>
+
+<body>
+
+  <div class="page">
+    <div class="sheet">
+
+      <div class="heading">INDEX</div>
+
+      <table>
+        <colgroup>
+          <col class="sr">
+          <col>
+          <col class="date">
+          <col class="sign">
+        </colgroup>
+
+        <thead>
+          <tr>
+            <th>Sr. No.</th>
+            <th>Program Name</th>
+            <th>Date</th>
+            <th>Sign</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td class="srno">1.</td>
+            <td>Write a program in C++ For Recursive Binary and Linear Search</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td class="srno">2.</td>
+            <td>Write a program in C++ for Heap Sort</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td class="srno">3.</td>
+            <td>Write a program in C++ for Merge Sort</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td class="srno">4.</td>
+            <td>Write a program in C++ for Selection Sort</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td class="srno">5.</td>
+            <td>Write a program in C++ for Insertion Sort</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td class="srno">6.</td>
+            <td>Write a program in C++ for QUICK Sort</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td class="srno">7.</td>
+            <td>Write a program for Knapsack problem using Greedy Approach</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td class="srno">8.</td>
+            <td>Write a program for finding Minimum Spanning Tree Using Kruskal Algorithm</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td class="srno">9.</td>
+            <td>Write a program for finding Minimum Spanning Tree Using Prim's Algorithm</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td class="srno">10.</td>
+            <td>Write a program for implementing 0/1 Knapsack problem using Dynamic Programming</td>
+            <td></td>
+            <td></td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>

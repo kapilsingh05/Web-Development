@@ -1,0 +1,11 @@
+*{
+    font-family: 'Courier New', Courier, monospace;
+}
+
+h1, h3{
+    color: #b92b27;
+}
+
+#myid p{
+    color: rgb(240, 80, 6);
+}

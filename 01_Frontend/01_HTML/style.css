@@ -1,0 +1,17 @@
+body{
+    background-color: rgb(227, 139, 139);
+    color: black;
+}
+
+td{
+    border: 2px solid black;
+}
+
+h3{
+    background-color: rgb(223, 24, 150);
+    color: black;
+}
+/* 
+h1{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+} */

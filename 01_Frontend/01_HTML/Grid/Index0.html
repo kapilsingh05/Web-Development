@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS...</title>
+    <style>
+/* CSS flexbox -------------------------------------------------------------------------------------------------  */
+        .containers {
+            border: 2px solid red;
+            height: 10lh;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            /* flex-direction: row-reverse; */
+            flex-wrap: wrap;
+            gap: 10px 30px;
+            /* column-gap: 20px; */
+        }
+
+        .container {
+            height: 32px;
+            width: 22px;
+            border: 2px solid black;
+            /* margin: 4px; */
+            background-color: rgb(185, 113, 252);
+            border: none;
+            flex-grow: 0.5;
+        }
+
+/* CSS grid------------------------------------------------------------------------------------------------- */
+        .grid {
+            border: 2px solid black;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: 120px 100px 100px;
+            gap: 10px;
+            /* justify-items: center; */
+            /* align-items: center;  */
+        }
+
+        .A {
+            border: 2px solid red;
+            /* height: 55px;
+            width: 55px; */
+        }
+
+        .A1 {
+            grid-column: 1/2;
+            grid-row: 1/2;
+        }
+
+        .A4 {
+            grid-column: 1/2;
+            grid-row: 1/2;
+        }
+
+/* second grid-------------------------------------------- */
+        .grid_2 {
+            border: 2px solid black;
+            display: grid;
+            grid-template-areas: "nav nav nav"
+                "contant side empty"
+                "footer footer footer";
+        }
+        .AA {
+            border: 2px solid rgb(255, 0, 208);
+            height: 55px;
+            /* width: 55px; */
+        }
+        .AA1 {
+            grid-area: nav;
+            background-color: yellowgreen;
+        }
+        .AA2 {
+            grid-area: contant;
+            background-color: aliceblue;
+        }
+        .AA3 {
+            grid-area: side;
+            background-color: antiquewhite;
+        }
+        .AA4 {
+            grid-area: empty;
+            background-color: aqua;
+        }
+        .AA5 {
+            grid-area: footer;
+            background-color: blueviolet;
+        }
+/*CSS Transforms.-------------------------------------------------------------------------------------------------*/
+        .tf{
+            height: 50px;
+            width: 50px;
+            background-color: bisque;
+            border: 2px solid black;
+            /* transform: rotate(45deg); */
+           /* transform: skew(34deg);  */
+           transform: translate(100%) skewX(20deg); 
+           display: flex;
+           justify-content: center;
+           align-items: center;
+        }
+        .trans{
+            width: 100vw;
+            height: 8vw;
+            border: 2px solid purple;
+        }
+
+    </style>
+</head>
+
+<body>
+<!-- CSS Fles box.--------------------------------------------------------------------------------------------------->
+    <main>
+        <div class="containers">
+            <div class="container">Flexbox </div>
+            <div class="container">2</div>
+            <div class="container">3 </div>
+            <div class="container">4 </div>
+            <div class="container">5 </div>
+            <div class="container"></div>
+    </main>
+
+<!-- CSS grid is used to make layouts------------------------------------------------------------------------------>
+    <div class="grid">
+        <div class="A A1">1</div>
+        <div class="A">2</div>
+        <div class="A">3</div>
+        <div class="A A4">4</div>
+        <div class="A">5</div>
+    </div>
+<!-- second grid style----------------------------------->
+    <div class="grid_2">
+        <div class="AA AA1">1</div>
+        <div class="AA AA2">2</div>
+        <div class="AA AA3">3</div>
+        <div class="AA AA4">4</div>
+        <div class="AA AA5">5</div>
+    </div>
+<!-- CSS Transforms.--------------------------------------------------------------------------------------------------->
+    <div class="trans">
+        <div class="tf"> box</div>
+    </div>
+
+<!-- css transitiion--------------------------------------------------------------------------------------------------->
+    
+</body>
+
+</html>
