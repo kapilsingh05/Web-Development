@@ -1,18 +1,21 @@
+import React, { useState } from 'react'
 
 const App = () => {
-  function btnClicked(){
-    console.log("Button is clicked");
-  }
 
+  const [num, setNum] = useState(0)
+
+  function increaseNum() {
+    setNum(num + 1)
+  }
+  function decreaseNum() {
+    setNum(num - 1)
+  }
+  
   return (
     <div>
-      <h1>Hello Guys</h1>
-      <button onClick={btnClicked}>Click here</button>
-      <button onClick={function(){
-        console.log("second button");
-      }}>Click here</button>
-      <button onClick={() => console.log("third button")}>Click here</button>
-
+      <h1>{num}</h1>
+      <button onClick={increaseNum}>Increase</button>
+      <button onClick={decreaseNum}>Decrease</button>
     </div>
   )
 }

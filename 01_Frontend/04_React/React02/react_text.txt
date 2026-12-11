@@ -1,0 +1,14 @@
+HOOKS ->
+
+01. useState:- 
+      state ko mange karne ke liye.
+02. useEffect :- 
+      side effects handle karne ke liye (jaise APIcall, DOM manipulation, event listener).
+03. useContext:-
+      global state ko consume karne ke liye without prop drilling.
+04. useReducer:-
+      complex state management ke liye (Redux jaise chhota version).
+05. useRef :- 
+      mutable values hold karne ke liye jo re-render trigger na karein, ya DOM access karne ke liye.
+06. useMemo & useCallback :-
+      optimization ke liye, unnecessary re-renders avoid karne ke liye.
