@@ -11,6 +11,7 @@ const App = () => {
       <button onClick={function(){
         console.log("second button");
       }}>Click here</button>
+      <button onClick={() => console.log("third button")}>Click here</button>
 
     </div>
   )
