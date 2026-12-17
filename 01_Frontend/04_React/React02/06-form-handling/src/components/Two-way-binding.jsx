@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useState} from 'react'
 import './Two-way-binding.css'
 
 const TwoWayBinding = () => {
@@ -7,7 +7,9 @@ const TwoWayBinding = () => {
   
   const submitHandler = (e) => {
     e.preventDefault();
-    console.log('Form Submited');
+    console.log('Form Submited by ', title);
+
+    setTitle('')
   }
 
   return ( 
@@ -17,7 +19,12 @@ const TwoWayBinding = () => {
         }}>
         <input 
         type='text'
-        placeholder='Enter your age'/> <br/>
+        placeholder='Enter your age'
+        value={title}
+        onChange={(e) => {
+          setTitle(e.target.value);
+        }}
+        /> <br/>
         <button>Submit</button>
       </form>
     </section>
