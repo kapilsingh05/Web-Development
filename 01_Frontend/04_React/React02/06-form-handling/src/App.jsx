@@ -1,21 +1,13 @@
 import React from 'react'
+import Forms from './components/Forms';
+import TwoWayBinding from './components/Two-way-binding';
 
 const App = () => {
-
-  const submitHandler = (e) => {
-    e.preventDefault();
-    console.log('Form Submited');
-  }
-
   return (
-    <div>
-      <form onSubmit={ (e) => {
-        submitHandler(e)
-      }}>
-        <input type='text' placeholder='Enter your name'/>
-        <button>Submit</button>
-      </form>
-    </div>
+    <>
+      <Forms />
+      <TwoWayBinding/>
+    </>
   )
 }
 
