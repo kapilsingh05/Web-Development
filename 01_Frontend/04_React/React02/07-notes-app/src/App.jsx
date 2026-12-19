@@ -48,7 +48,7 @@ const App = () => {
                   <p className='mt-2 leading-tight font-medium text-gray-600'>{elem.details}</p>
                 </div>
                 <button onClick={() => {deleteNote(idx)}}
-                className='w-full cursor-pointer active:scale-95 bg-red-600 text-white rounded-[8px]'>Delete</button>
+                className='w-full cursor-pointer active:scale-95 bg-red-600 text-white rounded-lg'>Delete</button>
               </div>
             })}
         </div>
