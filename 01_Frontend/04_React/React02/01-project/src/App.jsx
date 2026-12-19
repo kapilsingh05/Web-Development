@@ -1,15 +1,3 @@
-// cd 01-project
-// cd ..
-// git init
-// git add .
-// git commit -m "first commit"
-// git branch -M main
-// git remote add origin
-// git push -u origin main
-// npm install
-// npm create vite
-// npm run dev
-
 import Card from './components/Card.jsx'
 
 const App = () => {

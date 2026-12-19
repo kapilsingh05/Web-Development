@@ -260,3 +260,18 @@ This is not just another React syllabus. This is a **god-level React roadmap** t
 ---
 
 ✨ This is the **God-Tier React Course Syllabus** – complete, modern, and structured for maximum engagement. It covers everything students **must know today** to be job-ready, while keeping them hooked through storytelling and projects.
+
+
+---
+
+* // cd 01-project
+* // cd ..
+* // git init
+* // git add .
+* // git commit -m "first commit"
+* // git branch -M main
+* // git remote add origin
+* // git push -u origin main
+* // npm install
+* // npm create vite
+* // npm run dev
