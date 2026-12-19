@@ -76,6 +76,22 @@ This is not just another React syllabus. This is a **god-level React roadmap** t
 **Mini Project:** Notes App / Undo List
 
 ---
+## 🔄 Local Storage
+
+* const user = {
+    username: 'Kapil',
+    age: 18,
+    city: 'Bulandshahr'
+  }
+  localStorage.setItem('user', JSON.stringify(user))
+  const user = JSON.parse(localStorage.getItem('user'))
+  console.log(user);
+
+* localStorage.getItem('user')
+* localStorage.removeItem('user.age')
+* localStorage.clear
+
+---
 
 ## 7. 🎣 Side Effects with `useEffect`
 
