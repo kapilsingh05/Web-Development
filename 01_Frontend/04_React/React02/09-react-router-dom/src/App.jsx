@@ -15,12 +15,13 @@ const App = () => {
       <Navbar />
 
       <Routes>
-        <Route path='/' element={<Home />}  />
-        <Route path='/about' element={<About />}  />
-        <Route path='/contact' element={<Contact />}  />
-        <Route path='/product' element={<Product />}  />
-        <Route path='/product/men' element={<Men />} />
-        <Route path='/product/women' element={<Women />} />
+        <Route path='/' element={<Home />} />
+        <Route path='/about' element={<About />} />
+        <Route path='/contact' element={<Contact />} />
+        <Route path='/product' element={<Product />}>
+          <Route path='/product/men' element={<Men />} />
+          <Route path='/product/women' element={<Women />} />        
+        </Route>
         
         <Route path='*' element={<NotFound/>} />
       </Routes>
