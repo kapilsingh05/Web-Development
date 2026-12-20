@@ -1,28 +1,15 @@
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'helvetica neue';
-  color: white;
-}
-
-html, body{
-  height: 100%;
-  width: 100%;
-  background-color: black;
-  color: white;
-}
+@import "tailwindcss";
 
 h1{
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 40%;
+  left: 45%;
   transform: translate(-50% -50%);
   font-size: 50px;
   text-decoration: underline;
 }
 
-.nav{
+/* .nav{
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -34,4 +21,4 @@ h1{
   display: flex;
   align-items: center;
   gap: 40px;
-}
+} */
