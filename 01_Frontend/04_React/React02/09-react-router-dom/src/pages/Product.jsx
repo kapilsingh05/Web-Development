@@ -1,11 +1,16 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
-const Project = () => {
+const Product = () => {
   return (
     <div>
-      <h1>Project</h1>
+      <div className='flex justify-end gap-10 py-4 px-10'>
+        <Link className='text-xl font-semibold' to='/product/men'>Men</Link>
+        <Link className='text-xl font-semibold' to='/product/women'>Women</Link>
+      </div>
+      <h1>Product page</h1>
     </div>
   )
 }
 
-export default Project
+export default Product
