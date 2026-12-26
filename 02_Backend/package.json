@@ -4,6 +4,7 @@
   "description": "",
   "main": "math.js",
   "dependencies": {
+    "accessibility": "^6.1.0",
     "figlet": "^1.10.0",
     "random-words": "^2.0.1"
   },
