@@ -9,13 +9,19 @@
 
 </head>
 <body>
-  <div class="w-full h-full p-10 bg-zinc-900 text-white">
+  <div class="w-full h-full p-5 bg-zinc-900 text-white">
+    <nav class="flex gap-5 mb-5 bg-zinc-800 p-3 rounded-lg">
+      <a class="text-white bg-zinc-950 p-2 rounded hover:bg-zinc-500" href="/read">Read Users</a>
+    </nav>
     <h1 class="text-4xl tracking-tighter mb-3">Create User</h1>
-    <form action="">
-      <input class="px-5 py-3 border-2 rounded-2xl border-gray-500 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" placeholder="Enter your name" name="name" id="name"> </input>
-      <input class="px-5 py-3 border-2 rounded-2xl border-gray-500 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" placeholder="Enter your email" name="email" id="email"> </input>
-      <input class="px-5 py-3 border-2 rounded-2xl border-gray-500 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" placeholder="Enter your url" name="url" id="url"> </input>
-      <button class="px-5 py-3 border-2 rounded-2xl border-gray-500 bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500" type="submit">Submit</button>
+    <form class="flex flex-wrap flex-col gap-4 max-w-100 mt-5" action="/create" method="POST">
+      <input class="px-5 py-3 border-2 rounded-2xl border-gray-500 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" placeholder="Enter your name" name="name" id="name" required>
+      <input class="px-5 py-3 border-2 rounded-2xl border-gray-500 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" type="email" placeholder="Enter your email" name="email" id="email" required>
+      <input class="px-5 py-3 border-2 rounded-2xl border-gray-500 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" type="url" placeholder="Enter your image URL" name="imageurl" id="imageurl" required>
+      <div class="flex gap-30 mt-5 mx-auto">
+          <button class="px-7 py-3 border-2 rounded-2xl border-gray-500 bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500" type="reset">Reset</button>
+          <button class="px-5 py-3 border-2 rounded-2xl border-gray-500 bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500" type="submit">Submit</button>
+      </div>
     </form>
   </div>
 </body>

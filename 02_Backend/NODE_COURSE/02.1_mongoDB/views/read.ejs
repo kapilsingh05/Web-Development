@@ -4,14 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <link rel="stylesheet" href="/stylescript/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
 </head>
 <body>
-  <div class="w-ful h-full bg-zinc-900 p-10 text-white">
-    <h1 class="text-3xl tracking-tighter mb-3">All Users</h1>
-    <div class="users">
-      <div class="user max-w-72 p-10 bg-zinc-800 rounded-lg"></div>
-      <div class="user max-w-72 p-10 bg-red-800 rounded-lg"></div>
-      <div class="user max-w-72 p-10 bg-zinc-800 rounded-lg"></div>
+  <div class="w-full h-full p-5 bg-zinc-900 text-white">
+    <a href="/" class="text-zinc-400 hover:text-white bg-zinc-800 p-2 rounded">Back To Home</a>
+    <h1 class="text-4xl mb-3 mt-5">ALL USERS</h1>
+    <div class="users flex gap-5 flex-wrap">
+      <% users.forEach(user => { %>
+        <div class="user w-72 p-4 bg-zinc-800 rounded-lg">
+          <div class="w-full h-72 rounded-lg bg-zinc-700 overflow-hidden">
+            <img class="w-full h-full object-cover" src="<%= user.imageurl %>" alt="<%= user.name %>">
+          </div>
+          <h3 class="text-xl mt-3 tracking-tighter"><%= user.name %></h3>
+          <h5 class="text-zinc-500 "><%= user.email %></h5>
+          <div class="flex gap-3">
+          <a class="text-zinc-200 bg-zinc-950 rounded mt-2 p-1 hover:bg-zinc-500 " href="">Edit User</a>
+          <a class="text-red-500 bg-zinc-950 rounded mt-2 p-1 hover:bg-zinc-500" href="/delete/<%= user._id %>">Delete User</a>
+        </div>
+      </div>
+      <% }) %> 
     </div>
   </div>
 </body>
